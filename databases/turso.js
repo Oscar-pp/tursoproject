@@ -1,0 +1,14 @@
+import dotenv from "dotenv";
+import {createClient} from "@libsql/client";
+
+dotenv.config();
+
+const db = createClient({
+    url: process.env.TURSO_DB,
+    authToken: process.env.TURSO_TOKEN
+});
+
+export async function myQuery(query){
+    const result = await db.execute(query);
+    return result.rows;
+}
